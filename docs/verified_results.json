@@ -1,0 +1,26 @@
+{
+  "note": "Aggregate values copied from completed official-test artifacts; no new evaluation performed. No predictions or raw data included.",
+  "results": [
+    {
+      "method": "MediaPipe Hands + SVM",
+      "accuracy": 0.8369565217391305,
+      "macro_f1": 0.7940703346418224,
+      "source_local_artifact": "experiments/landmarks_svm/outputs/20261119_193214_svm_c100_03/evaluations/20261119_195826_test/metrics.json",
+      "source_sha256": "e751336043a90049e5cde66d46de01dc3b90565d84631463e0ff4cc9c0e54aa0"
+    },
+    {
+      "method": "Farneback HOF + SVM",
+      "accuracy": 0.4166666666666667,
+      "macro_f1": 0.3996970881038194,
+      "source_local_artifact": "experiments/optical_flow_hof_svm/outputs/20261125_191529_evaluation_test_191529/test/metrics.json",
+      "source_sha256": "1dcf5faf2b6ea0adbabec2844f4c23ffade59fd9da02fc089eb25e0a97e7821a"
+    },
+    {
+      "method": "CNN + LSTM",
+      "accuracy": 0.30144927536231886,
+      "macro_f1": 0.2481857303378747,
+      "source_local_artifact": "experiments/cnn_lstm/outputs/20261128_154640_evaluation_test_20261127_205546_cnn_lstm_05/test/metrics.json",
+      "source_sha256": "e6676f9d60f33a8c935b0c22f107725a075266d61beeba27a4d1271503e6a633"
+    }
+  ]
+}

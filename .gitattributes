@@ -1,0 +1,3 @@
+# Preserve exact protocol/config bytes used by published SHA-256 checks.
+protocol/*.csv -text whitespace=cr-at-eol
+experiments/*/reproduction/*.toml -text

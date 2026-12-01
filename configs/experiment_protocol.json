@@ -1,0 +1,48 @@
+{
+  "dataset": "IPN HandS",
+  "frame_timeline": {
+    "definition": "ffmpeg -vf fps=30",
+    "indexing": "1-based inclusive",
+    "source_of_counts": "data/annotations/frame_counts.csv: frames_ipnhands",
+    "warning": "Do not use raw OpenCV AVI frame indices as HandS annotation indices."
+  },
+  "official_split": {
+    "train_videos": 148,
+    "test_videos": 52,
+    "test_isolation": "Keep official test untouched during model selection."
+  },
+  "proposed_validation": {
+    "seed": 20261113,
+    "target_fraction_of_official_train": 0.15,
+    "group_key": "first two underscore-separated filename tokens",
+    "group_key_status": "proxy only; not verified participant IDs",
+    "current_video_counts": {
+      "train": 124,
+      "validation": 24,
+      "test": 52
+    }
+  },
+  "labels": {
+    "gesture_only_class_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "include_nog_class_id_0": false,
+    "keep_nog_in_master_manifest": true
+  },
+  "candidate_methods_from_user": [
+    "Farneback Optical Flow + Histogram of Optical Flow + SVM",
+    "MediaPipe Hands landmarks + temporal features + SVM",
+    "MobileNetV3-Small + LSTM"
+  ],
+  "metrics_to_collect": [
+    "accuracy",
+    "macro_precision",
+    "macro_recall",
+    "macro_f1",
+    "confusion_matrix",
+    "inference_latency",
+    "fps",
+    "cpu_usage",
+    "ram_usage",
+    "model_size"
+  ],
+  "status": "Preparation protocol only; no models trained and no benchmark results produced."
+}

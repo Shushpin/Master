@@ -1,0 +1,74 @@
+# CNN + LSTM experiment for pre-segmented IPN HandS gestures.
+
+[data]
+manifest = "results/audit/dataset_manifest.csv"
+split_file = "results/audit/train_validation_split.csv"
+classes_file = "data/annotations/classes.txt"
+video_root = "data/raw/videos/videos"
+gesture_class_ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+[preprocessing]
+timeline_fps = 30
+sample_count = 12
+indexing = "1-based-inclusive"
+width = 112
+height = 112
+resize_interpolation = "bilinear"
+# ImageNet statistics used by torchvision MobileNetV3-Small pretrained weights.
+normalize_mean = [0.485, 0.456, 0.406]
+normalize_std = [0.229, 0.224, 0.225]
+
+[model]
+architecture = "mobilenet_v3_small_lstm"
+pretrained = true
+freeze_backbone = false
+unfreeze_last_feature_blocks = 2
+freeze_batchnorm_stats = true
+lstm_layers = 1
+hidden_size = 128
+num_classes = 14
+dropout = 0.2
+
+[training]
+epochs = 30
+batch_size = 4
+learning_rate = 0.001
+backbone_learning_rate = 0.00001
+weight_decay = 0.0001
+optimizer = "AdamW"
+loss = "CrossEntropyLoss"
+device = "auto"
+num_workers = 0
+seed = 20261126
+gradient_clip_norm = 1.0
+
+[cache]
+directory = "experiments/cnn_lstm/cache"
+algorithm_version = "rgb_frames_v2"
+memory_cache_videos = 2
+compressed = true
+
+[smoke]
+classes = [1, 2, 3]
+train_segments_per_class = 2
+validation_segments_per_class = 1
+epochs = 1
+# Pipeline smoke may use random backbone weights if pretrained checkpoint is absent.
+pretrained = false
+
+[runtime]
+output_dir = "experiments/cnn_lstm/outputs"
+progress = true
+expected_train_videos = 124
+expected_train_segments = 3188
+expected_validation_videos = 24
+expected_validation_segments = 603
+expected_test_videos = 52
+expected_test_segments = 1380
+
+[augmentation]
+enabled = true
+brightness_delta = 0.10
+contrast_delta = 0.10
+saturation_delta = 0.10
+shared_across_clip = true

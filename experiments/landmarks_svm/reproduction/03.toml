@@ -1,0 +1,43 @@
+# Експеримент 1: часові ознаки MediaPipe Hands landmarks + SVM.
+# Шляхи відносні до кореня MasterTEST.
+
+[data]
+manifest = "results/audit/dataset_manifest.csv"
+split_file = "results/audit/train_validation_split.csv"
+landmarks_dir = "data/landmarks/mp_hands/landmarks_mp_hands"
+classes_file = "data/annotations/classes.txt"
+gesture_class_ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+[features]
+# Кількість рівномірно вибраних кадрів у межах включного сегмента.
+temporal_samples = 12
+# Геометрія: координати ключових точок відносно зап'ястка / ширину долоні.
+normalize_by_palm_width = true
+# Траєкторія зап'ястка зберігається відносно першого детектованого кадру.
+include_wrist_trajectory = true
+# Модель отримує індикатор наявності руки; відсутні landmarks заповнюються нулями.
+include_detection_mask = true
+# До ознак додаються середнє/розкид форми, швидкість і тривалість сегмента.
+include_temporal_statistics = true
+
+[svm]
+kernel = "rbf"
+#C = 1.0
+#C = 10.0
+C = 100.0
+gamma = "scale"
+# Компенсує різну кількість сегментів жестових класів.
+class_weight = "balanced"
+standardize = true
+cache_size_mb = 512
+random_seed = 20261113
+
+[smoke_test]
+# Малі стратифіковані піднабори лише з train і validation; test не використовується.
+train_segments_per_class = 2
+validation_segments_per_class = 1
+seed = 20261113
+
+[runtime]
+output_dir = "experiments/landmarks_svm/outputs"
+progress = true

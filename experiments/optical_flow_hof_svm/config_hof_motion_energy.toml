@@ -1,0 +1,75 @@
+# HOF 05 ablation: HOF 03 plus absolute motion intensity per cell and time bin.
+# All paths are relative to the MasterTEST project root.
+
+[data]
+manifest = "results/audit/dataset_manifest.csv"
+split_file = "results/audit/train_validation_split.csv"
+video_root = "data/raw/videos/videos"
+classes_file = "data/annotations/classes.txt"
+gesture_class_ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+[preprocessing]
+timeline_fps = 30
+width = 160
+height = 120
+grayscale = true
+resize_interpolation = "area"
+
+[temporal]
+sample_count = 12
+
+[farneback]
+pyr_scale = 0.5
+levels = 3
+winsize = 15
+iterations = 3
+poly_n = 5
+poly_sigma = 1.2
+flags = 0
+
+[hof]
+direction_bins = 8
+grid_x = 4
+grid_y = 4
+cell_normalization = "l1"
+temporal_pooling = ["mean", "std"]
+temporal_mode = "bins"
+temporal_bins = 3
+motion_energy_enabled = true
+motion_energy_transform = "log1p"
+# No division by the elapsed source-frame/time interval: values are flow displacement magnitudes
+# between sampled frames. Variable sampling gaps are a known limitation of this ablation.
+motion_energy_interval_normalization = "none"
+
+[svm]
+kernel = "rbf"
+C = 10.0
+gamma = "scale"
+class_weight = "balanced"
+standardize = true
+cache_size_mb = 512
+random_seed = 20261113
+
+[cache]
+directory = "experiments/optical_flow_hof_svm/outputs/feature_cache"
+algorithm_version = "hof_motion_energy_v1"
+compressed = true
+
+[smoke_test]
+class_ids = [1, 2, 3]
+train_segments_per_class = 2
+validation_segments_per_class = 1
+seed = 20261113
+
+[runtime]
+output_dir = "experiments/optical_flow_hof_svm/outputs"
+progress = true
+expected_train_videos = 124
+expected_validation_videos = 24
+expected_official_test_videos = 52
+expected_train_segments = 3188
+expected_validation_segments = 603
+expected_official_test_segments = 1380
+# Keys consumed by validate_verified_fold_counts(config, "test", examples).
+expected_test_videos = 52
+expected_test_segments = 1380
